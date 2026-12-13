@@ -1,0 +1,51 @@
+@import url(https://fonts.googleapis.com/css2?family=Outfit:wght@700&display=swap);
+@font-face{font-family:Kimpo;src:url(https://raw.githubusercontent.com/closuu/itch_customcss/main/kimpo-lite.woff2);font-weight:700}
+html,body{background-color:#000!important}
+body{background-image:url(https://raw.githubusercontent.com/closuu/itch_customcss/main/pattern-tile.png),url(https://raw.githubusercontent.com/closuu/itch_customcss/main/paper-black.webp)!important;background-size:960px,1920px 1080px!important;background-repeat:repeat!important;color:#f0eedd!important;font-family:Kimpo,Outfit,sans-serif!important;overflow-x:hidden}
+html::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 130px 24px #000;background:repeating-linear-gradient(rgba(255,255,255,.02) 0 1px,transparent 1px 4px)}
+.inner_column,.main_column,.profile_page,.user_profile{background:transparent!important}
+body .game_grid_widget{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:44px 38px;align-items:start;overflow:visible!important}
+body .game_grid_widget .game_cell{grid-column:span 5;width:auto!important;margin:0!important;position:relative!important;z-index:2;box-sizing:border-box!important;padding:10px!important;text-align:center!important;background:#f0eedd url(https://raw.githubusercontent.com/closuu/itch_customcss/main/paper-card.jpg) padding-box!important;border:solid #0f0f0d!important;border-width:12px 24px 24px 12px!important;border-image:url(https://raw.githubusercontent.com/closuu/itch_customcss/main/border.svg) 6 12 12 6/12px 24px 24px 12px stretch!important}
+body .game_grid_widget .game_cell:nth-child(4n+1),body .game_grid_widget .game_cell:nth-child(4n+4){grid-column:span 7}
+body .game_grid_widget .game_cell:nth-child(4n+2){margin-top:90px!important}
+body .game_grid_widget .game_cell:nth-child(4n+4){margin-top:-56px!important}
+body .game_cell .game_thumb{width:100%!important;height:auto!important;aspect-ratio:315/250;overflow:hidden!important;border:4px solid #0f0f0d!important;box-sizing:border-box}
+body .game_cell .game_thumb a,body .game_cell .game_thumb img{display:block;width:100%!important;height:100%!important;object-fit:cover}
+body .game_cell:nth-child(odd){transform:rotate(-1.4deg)}
+body .game_cell:nth-child(even){transform:rotate(1.6deg)}
+.game_cell .game_title a,.game_cell .game_title .title,.game_cell .game_text,.game_cell .game_author,.game_cell .game_genre,.game_cell .game_author a,.game_cell .sale_tag,.game_cell .price_tag{font-family:Kimpo,Outfit,sans-serif!important;font-weight:700!important}
+.game_cell .sale_tag,.game_cell .price_tag{background:#9ca191!important;color:#0f0f0d!important;text-shadow:none!important}
+.game_cell .game_cell_data{padding:12px 4px 2px!important}
+.game_cell .game_title{margin:0 0 8px!important;font-size:27px!important;line-height:1.12!important}
+body .game_cell .game_title a,body .game_cell .game_title .title{color:#22241f!important;text-decoration:none!important;padding-bottom:7px;background-repeat:repeat-x;background-position:0 100%;background-size:24px 8px}
+.game_cell .game_text,.game_cell .game_author,.game_cell .game_genre,.game_cell .game_author a,.game_cell .game_platform .icon{font-size:17px!important;line-height:1.35!important;color:#42443c!important}
+.game_cell .game_platform .web_flag{color:#f0eedd!important}
+body .game_cell::before{content:""!important;position:absolute!important;pointer-events:none;opacity:0;z-index:6;left:-30px;top:-30px;right:-42px;bottom:-42px;background-size:100% 100%}
+body .game_cell:hover{z-index:20!important;animation:dc .64s steps(1,end) infinite}
+body .game_cell:hover::before{opacity:1;animation:do .5s steps(1,end) infinite}
+body .game_cell:hover .game_title a,body .game_cell:hover .game_title .title{animation:ds .5s steps(1,end) infinite}
+@keyframes dc{0%{transform:translate(-4px,-6px) rotate(-1.4deg)}25%{transform:translate(-4px,-6px) rotate(.9deg)}50%{transform:translate(-4px,-6px) rotate(-.7deg)}75%{transform:translate(-4px,-6px) rotate(1.2deg)}}
+@keyframes do{0%{background-image:url(https://raw.githubusercontent.com/closuu/itch_customcss/main/outline-a.svg)}50%{background-image:url(https://raw.githubusercontent.com/closuu/itch_customcss/main/outline-b.svg)}}
+@keyframes ds{0%{background-image:url(https://raw.githubusercontent.com/closuu/itch_customcss/main/squiggle-a.svg)}50%{background-image:url(https://raw.githubusercontent.com/closuu/itch_customcss/main/squiggle-b.svg)}}
+@media(prefers-reduced-motion:reduce){body .game_cell:hover,body .game_cell:hover::before,body .game_cell:hover a{animation:none!important}}
+/* name, top left */
+body::before{content:"@qobble";position:absolute;top:76px;left:20px;z-index:50;pointer-events:none;font:700 36px/1 Kimpo,Outfit,sans-serif;color:#f0eedd;text-shadow:3px 3px 0 #000,1px 0 rgba(255,50,90,.7),-1px 0 rgba(40,200,255,.7)}
+/* sticker: the art is CSS, the click comes from the #play link in your profile description */
+#wrapper{--x:-8px;--w:200px;--h:230px;--bx:228px;--by:130px;--bw:270px;--bh:126px}
+#wrapper::before{content:"";position:fixed;left:var(--x);bottom:-12px;width:var(--w);height:var(--h);z-index:40;pointer-events:none;transform:rotate(8deg);transition:transform .2s,filter .2s;background:url(https://raw.githubusercontent.com/closuu/itch_customcss/main/uyie.webp) center bottom/90% no-repeat,#e6e2db url(https://raw.githubusercontent.com/closuu/itch_customcss/main/pepper.webp);box-shadow:8px 8px 0 #2a2a26}
+a[href$="#play"]{position:fixed!important;left:0;bottom:0;width:var(--w);height:var(--h);z-index:42;font-size:0!important;cursor:pointer}
+a[href$="#play"]:focus-visible{outline:3px dashed #fff}
+#wrapper:has(a[href$="#play"]:hover)::before,#wrapper:has(a[href$="#play"]:focus-visible)::before{transform:rotate(-2deg) translateY(-18px) scale(1.06);filter:drop-shadow(0 0 10px #f0eedd)}
+/* Eiyu's line on a paper cutout */
+#wrapper::after{content:"“play my game!”\A - Eiyu";white-space:pre;position:fixed;left:var(--bx);bottom:var(--by);z-index:41;pointer-events:none;box-sizing:border-box;width:var(--bw);height:var(--bh);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 0 0;font:700 20px/1.4 Kimpo,Outfit,sans-serif;color:#22241f;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20264%20120%27%20preserveAspectRatio%3D%27none%27%3E%3Cfilter%20id%3D%27g%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20baseFrequency%3D%27.75%27%20numOctaves%3D%273%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.3%200%200%200%200%20.3%200%200%200%200%20.25%200%200%200%20.3%200%27/%3E%3CfeComposite%20in2%3D%27SourceAlpha%27%20operator%3D%27in%27/%3E%3CfeBlend%20in2%3D%27SourceGraphic%27%20mode%3D%27multiply%27/%3E%3C/filter%3E%3Cpolygon%20points%3D%2722%2C14%2048%2C10%2080%2C14%20118%2C8%20150%2C13%20196%2C9%20228%2C14%20250%2C11%20246%2C34%20253%2C56%20247%2C78%20251%2C100%20222%2C96%20190%2C102%20152%2C97%20116%2C103%2084%2C98%2052%2C102%2038%2C99%204%2C114%2021%2C86%2016%2C66%2023%2C44%2017%2C30%27%20fill%3D%27%239ca191%27%20transform%3D%27rotate%28-3%20132%2058%29%20translate%283%203%29%27/%3E%3Cpolygon%20points%3D%2722%2C14%2048%2C10%2080%2C14%20118%2C8%20150%2C13%20196%2C9%20228%2C14%20250%2C11%20246%2C34%20253%2C56%20247%2C78%20251%2C100%20222%2C96%20190%2C102%20152%2C97%20116%2C103%2084%2C98%2052%2C102%2038%2C99%204%2C114%2021%2C86%2016%2C66%2023%2C44%2017%2C30%27%20fill%3D%27%23000%27%20opacity%3D%27.45%27%20transform%3D%27translate%284%205%29%27/%3E%3Cpolygon%20points%3D%2722%2C14%2048%2C10%2080%2C14%20118%2C8%20150%2C13%20196%2C9%20228%2C14%20250%2C11%20246%2C34%20253%2C56%20247%2C78%20251%2C100%20222%2C96%20190%2C102%20152%2C97%20116%2C103%2084%2C98%2052%2C102%2038%2C99%204%2C114%2021%2C86%2016%2C66%2023%2C44%2017%2C30%27%20fill%3D%27%23f3f0e2%27%20stroke%3D%27%23fffdf4%27%20stroke-width%3D%272.5%27%20filter%3D%27url%28%23g%29%27/%3E%3Cpath%20d%3D%27M104%202l8%203%2040-3-3%207%204%209-46%202%203-7z%27%20fill%3D%27%23d9d3bd%27%20opacity%3D%27.85%27/%3E%3C/svg%3E") center/100% 100% no-repeat;transform:rotate(-3deg)}
+@media(max-width:1400px){#wrapper{--w:140px;--h:160px;--bx:142px;--by:96px;--bw:214px;--bh:100px}#wrapper::after{font-size:16px}}
+@media(max-width:700px){
+#wrapper{--w:92px;--h:108px;--bx:100px;--by:calc(14px + env(safe-area-inset-bottom,0px));--bw:180px;--bh:84px}
+#wrapper::after{font-size:13px}
+body{background-size:480px,960px 540px!important;padding-bottom:150px!important}
+body::before{font-size:26px;left:14px}
+body .game_grid_widget{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:70px!important;padding:0 8px}
+body .game_grid_widget .game_cell{grid-column:1/-1!important;margin:0!important;padding:6px!important;border-width:8px 14px 14px 8px!important;border-image-width:8px 14px 14px 8px!important}
+body .game_cell:nth-child(n){transform:rotate(.5deg)}body .game_cell:nth-child(even){transform:rotate(-.5deg)}
+.game_cell .game_title{font-size:22px!important}.game_cell .game_text,.game_cell .game_author,.game_cell .game_genre{font-size:15px!important}}
+@media(prefers-reduced-motion:reduce){#wrapper::after{animation:none}#wrapper::before{transition:none}}
